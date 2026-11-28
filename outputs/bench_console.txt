@@ -1,0 +1,41 @@
+CBC+HMAC       1 МБ  #1: enc 0.004s  dec 0.002s  ok=True
+CBC+HMAC       1 МБ  #2: enc 0.003s  dec 0.002s  ok=True
+CBC+HMAC       1 МБ  #3: enc 0.003s  dec 0.003s  ok=True
+GCM            1 МБ  #1: enc 0.002s  dec 0.002s  ok=True
+GCM            1 МБ  #2: enc 0.002s  dec 0.001s  ok=True
+GCM            1 МБ  #3: enc 0.001s  dec 0.001s  ok=True
+CTR+HMAC       1 МБ  #1: enc 0.002s  dec 0.002s  ok=True
+CTR+HMAC       1 МБ  #2: enc 0.002s  dec 0.002s  ok=True
+CTR+HMAC       1 МБ  #3: enc 0.002s  dec 0.002s  ok=True
+CBC+HMAC      10 МБ  #1: enc 0.022s  dec 0.018s  ok=True
+CBC+HMAC      10 МБ  #2: enc 0.024s  dec 0.018s  ok=True
+CBC+HMAC      10 МБ  #3: enc 0.029s  dec 0.024s  ok=True
+GCM           10 МБ  #1: enc 0.011s  dec 0.012s  ok=True
+GCM           10 МБ  #2: enc 0.012s  dec 0.014s  ok=True
+GCM           10 МБ  #3: enc 0.012s  dec 0.012s  ok=True
+CTR+HMAC      10 МБ  #1: enc 0.019s  dec 0.021s  ok=True
+CTR+HMAC      10 МБ  #2: enc 0.020s  dec 0.020s  ok=True
+CTR+HMAC      10 МБ  #3: enc 0.021s  dec 0.022s  ok=True
+CBC+HMAC     100 МБ  #1: enc 0.237s  dec 0.201s  ok=True
+CBC+HMAC     100 МБ  #2: enc 0.277s  dec 0.240s  ok=True
+CBC+HMAC     100 МБ  #3: enc 0.276s  dec 0.243s  ok=True
+GCM          100 МБ  #1: enc 0.106s  dec 0.114s  ok=True
+GCM          100 МБ  #2: enc 0.109s  dec 0.107s  ok=True
+GCM          100 МБ  #3: enc 0.122s  dec 0.124s  ok=True
+CTR+HMAC     100 МБ  #1: enc 0.182s  dec 0.201s  ok=True
+CTR+HMAC     100 МБ  #2: enc 0.186s  dec 0.201s  ok=True
+CTR+HMAC     100 МБ  #3: enc 0.185s  dec 0.193s  ok=True
+Ключ AES-256, повторів: 3, шматок 1 МіБ; PBKDF2 (310000 ітер.): 46 мс
+
+| Режим | МБ | Шифрування, с (МБ/с) | Розшифрування, с (МБ/с) | CPU шифр./розшифр., с | Пам'ять, МБ | Накладні, Б | OK |
+|---|---:|---:|---:|---:|---:|---:|:-:|
+| CBC+HMAC | 1 | 0.0033 (305.8) | 0.0023 (435.8) | 0.003 / 0.002 | 3.01 | 217 | так |
+| GCM | 1 | 0.0015 (655.2) | 0.0014 (717.8) | 0.001 / 0.001 | 2.01 | 176 | так |
+| CTR+HMAC | 1 | 0.0022 (448.8) | 0.0022 (444.8) | 0.002 / 0.002 | 3.01 | 200 | так |
+| CBC+HMAC | 10 | 0.0253 (394.6) | 0.0202 (495.7) | 0.023 / 0.018 | 3.01 | 218 | так |
+| GCM | 10 | 0.0121 (829.6) | 0.0124 (808.8) | 0.006 / 0.007 | 2.01 | 177 | так |
+| CTR+HMAC | 10 | 0.0203 (491.7) | 0.0210 (476.3) | 0.014 / 0.016 | 3.01 | 201 | так |
+| CBC+HMAC | 100 | 0.2632 (379.9) | 0.2280 (438.6) | 0.235 / 0.198 | 3.01 | 219 | так |
+| GCM | 100 | 0.1121 (891.9) | 0.1146 (872.4) | 0.066 / 0.071 | 2.01 | 178 | так |
+| CTR+HMAC | 100 | 0.1844 (542.4) | 0.1982 (504.5) | 0.141 / 0.158 | 3.01 | 202 | так |
+

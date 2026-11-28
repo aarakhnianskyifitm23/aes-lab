@@ -1,0 +1,162 @@
+{
+  "results": [
+    {
+      "mode": "gcm",
+      "scenario": "зміна 1 біта шифртексту",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "gcm",
+      "scenario": "зміна 1 біта тегу/HMAC",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "gcm",
+      "scenario": "зміна заголовка (поле iv)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "gcm",
+      "scenario": "зміна заголовка (поле orig_size/mode)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "gcm",
+      "scenario": "обрізання файлу (без останніх 5 Б)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "gcm",
+      "scenario": "додавання байтів у кінець",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "gcm",
+      "scenario": "перестановка двох блоків шифртексту",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "cbc",
+      "scenario": "зміна 1 біта шифртексту",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "cbc",
+      "scenario": "зміна 1 біта тегу/HMAC",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "cbc",
+      "scenario": "зміна заголовка (поле iv)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "cbc",
+      "scenario": "зміна заголовка (поле orig_size/mode)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "cbc",
+      "scenario": "обрізання файлу (без останніх 5 Б)",
+      "result": "виявлено",
+      "error": "FormatError",
+      "output_created": false
+    },
+    {
+      "mode": "cbc",
+      "scenario": "додавання байтів у кінець",
+      "result": "виявлено",
+      "error": "FormatError",
+      "output_created": false
+    },
+    {
+      "mode": "cbc",
+      "scenario": "перестановка двох блоків шифртексту",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "ctr",
+      "scenario": "зміна 1 біта шифртексту",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "ctr",
+      "scenario": "зміна 1 біта тегу/HMAC",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "ctr",
+      "scenario": "зміна заголовка (поле iv)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "ctr",
+      "scenario": "зміна заголовка (поле orig_size/mode)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "ctr",
+      "scenario": "обрізання файлу (без останніх 5 Б)",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "ctr",
+      "scenario": "додавання байтів у кінець",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    },
+    {
+      "mode": "ctr",
+      "scenario": "перестановка двох блоків шифртексту",
+      "result": "виявлено",
+      "error": "IntegrityError",
+      "output_created": false
+    }
+  ],
+  "detected": 21,
+  "total": 21,
+  "cbc_without_mac": {
+    "original": "PAY 0100 TO ALIC",
+    "after_bitflip_without_mac": "PAY 9100 TO ALIC",
+    "note": "CBC без MAC: зловмисник змінює IV і передбачувано змінює перший блок відкритого тексту; ніяких помилок немає."
+  },
+  "nonce_reuse": {
+    "c1_xor_c2_equals_p1_xor_p2": true,
+    "note": "Повтор nonce у режимах потокового типу (GCM/CTR) з тим самим ключем: XOR шифртекстів = XOR відкритих текстів."
+  }
+}

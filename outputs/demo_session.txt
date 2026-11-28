@@ -1,0 +1,111 @@
+aes> key new demo
+Створено ключ k-3d979c95 (label=demo, AES-256, PBKDF2 310000 ітер., max_uses=10, діє до 2027-02-21T22:29:18Z). Самого ключа на диску немає.
+aes> key list
+k-3d979c95  demo         AES-256  active    uses 0/10  до 2027-02-21T22:29:18Z
+aes> key use demo
+Ключ k-3d979c95 (demo) розблоковано в пам'яті; AES-256
+aes> status
+ключ: k-3d979c95 (demo, AES-256)
+режим: gcm  padding: -  IV: 12 Б  блок: 128 біт  chunk: 1048576 Б  key_bits: 256
+aes> encrypt data/sample.txt outputs/sample.gcm.enc
+Зашифровано data/sample.txt -> outputs/sample.gcm.enc (gcm, 5520 -> 5698 Б, 0.001 с)
+aes> info outputs/sample.gcm.enc
+created   : 2026-11-23T22:29:18Z
+iv        : 6f237b5294db9b797683fc95
+key_bits  : 256
+key_id    : k-3d979c95
+mode      : gcm
+orig_size : 5520
+padding   : none
+v         : 1
+розмір    : 5698 Б (заголовок 162 Б)
+aes> decrypt outputs/sample.gcm.enc outputs/sample.gcm.dec
+Розшифровано outputs/sample.gcm.enc -> outputs/sample.gcm.dec (gcm, тег/HMAC коректний, 0.000 с)
+aes> mode cbc
+режим gcm -> cbc (без перезапуску)
+aes> set padding ansix923
+padding = ansix923
+aes> status
+ключ: k-3d979c95 (demo, AES-256)
+режим: cbc  padding: ansix923  IV: 16 Б  блок: 128 біт  chunk: 1048576 Б  key_bits: 256
+aes> encrypt data/sample.txt outputs/sample.cbc.enc
+Зашифровано data/sample.txt -> outputs/sample.cbc.enc (cbc, 5520 -> 5742 Б, 0.000 с)
+aes> info outputs/sample.cbc.enc
+created   : 2026-11-23T22:29:18Z
+iv        : d6e317a577b8b175a9c04b195363c1ba
+key_bits  : 256
+key_id    : k-3d979c95
+mode      : cbc
+orig_size : 5520
+padding   : ansix923
+v         : 1
+розмір    : 5742 Б (заголовок 174 Б)
+aes> decrypt outputs/sample.cbc.enc outputs/sample.cbc.dec
+Розшифровано outputs/sample.cbc.enc -> outputs/sample.cbc.dec (cbc, тег/HMAC коректний, 0.000 с)
+aes> mode ctr
+режим cbc -> ctr (без перезапуску)
+aes> encrypt data/sample.txt outputs/sample.ctr.enc
+Зашифровано data/sample.txt -> outputs/sample.ctr.enc (ctr, 5520 -> 5722 Б, 0.001 с)
+aes> decrypt outputs/sample.ctr.enc outputs/sample.ctr.dec
+Розшифровано outputs/sample.ctr.enc -> outputs/sample.ctr.dec (ctr, тег/HMAC коректний, 0.000 с)
+aes> mode gcm
+режим ctr -> gcm (без перезапуску)
+aes> set keybits 128
+ПОМИЛКА [ParamError]: розблокований ключ має 256 біт; створіть інший (key new --bits 128)
+aes> set ivlen 8
+ПОМИЛКА [ParamError]: для GCM довжина IV/nonce: 12 (рекомендовано) або 16 байт
+aes> tamper outputs/sample.gcm.enc outputs/sample.gcm.tampered
+Створено outputs/sample.gcm.tampered: змінено 1 біт байта #5697 (тег GCM)
+aes> decrypt outputs/sample.gcm.tampered outputs/x.dec
+ПОМИЛКА [IntegrityError]: тег GCM не збігся: дані або заголовок змінено (або неправильний ключ)
+aes> tamper outputs/sample.cbc.enc outputs/sample.cbc.tampered
+Створено outputs/sample.cbc.tampered: змінено 1 біт байта #175 (шифртекст)
+aes> decrypt outputs/sample.cbc.tampered outputs/y.dec
+ПОМИЛКА [IntegrityError]: HMAC-SHA256 не збігся: дані або заголовок змінено (або неправильний ключ)
+
+--- 3 спроби з неправильним паролем ---
+aes> key use demo
+ПОМИЛКА [BadPasswordError]: неправильний пароль
+aes> key use demo
+ПОМИЛКА [BadPasswordError]: неправильний пароль
+aes> key use demo
+ПОМИЛКА [BadPasswordError]: неправильний пароль
+
+aes> key list
+k-3d979c95  demo         AES-256  active    uses 3/10  до 2027-02-21T22:29:18Z
+aes> logs summary
+Записів: 29
+  decrypt/error: 2
+  decrypt/finish: 3
+  decrypt/start: 5
+  encrypt/finish: 3
+  encrypt/start: 3
+  key_new/finish: 1
+  key_use/error: 3
+  key_use/finish: 1
+  mode_change/finish: 3
+  set_param/error: 2
+  set_param/finish: 1
+  tamper_sim/finish: 2
+Помилки: ParamError=2, IntegrityError=2, BadPasswordError=3
+[ВИСОКИЙ] IntegrityError (tag_valid=false) для файлу outputs/sample.gcm.tampered: 1 раз(и) - файл змінено або пошкоджено
+[ВИСОКИЙ] IntegrityError (tag_valid=false) для файлу outputs/sample.cbc.tampered: 1 раз(и) - файл змінено або пошкоджено
+[СЕРЕДНІЙ] 3 невдалих введень пароля для ключа demo - можливий підбір пароля
+aes> key revoke --id k-3d979c95
+Ключ k-3d979c95 відкликано: шифрувати заборонено, розшифрування старих файлів можливе
+aes> key list
+k-3d979c95  demo         AES-256  revoked   uses 3/10  до 2027-02-21T22:29:18Z
+aes> key use demo
+Ключ k-3d979c95 (demo) розблоковано в пам'яті; AES-256
+aes> encrypt data/sample.txt outputs/after_revoke.enc
+ПОМИЛКА [KeyPolicyError]: ключ k-3d979c95 має статус 'revoked': шифрувати ним заборонено
+aes> decrypt outputs/sample.gcm.enc outputs/sample.gcm.dec2
+Розшифровано outputs/sample.gcm.enc -> outputs/sample.gcm.dec2 (gcm, тег/HMAC коректний, 0.001 с)
+
+aes> logs tail 6
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "key_revoke", "event": "finish", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "key_use", "event": "finish", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "start", "file": "data/sample.txt", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "encrypt", "event": "error", "error": "KeyPolicyError", "file": "data/sample.txt", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "start", "file": "outputs/sample.gcm.enc", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "finish", "file": "outputs/sample.gcm.enc", "out": "outputs/sample.gcm.dec2", "mode": "gcm", "size": 5520, "seconds": 0.0008, "tag_valid": true}
