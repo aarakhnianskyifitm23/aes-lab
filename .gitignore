@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.part
+*.tmp
+keystore.json
+.venv/
