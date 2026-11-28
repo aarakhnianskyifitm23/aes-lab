@@ -1,0 +1,35 @@
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "key_new", "event": "finish", "key_id": "k-3d979c95", "key_bits": 256, "iterations": 310000, "max_uses": 10}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "key_use", "event": "finish", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "start", "file": "data/sample.txt", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "finish", "file": "data/sample.txt", "out": "outputs/sample.gcm.enc", "mode": "gcm", "size": 5520, "seconds": 0.0007, "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "start", "file": "outputs/sample.gcm.enc", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "finish", "file": "outputs/sample.gcm.enc", "out": "outputs/sample.gcm.dec", "mode": "gcm", "size": 5520, "seconds": 0.0001, "tag_valid": true}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "mode_change", "event": "finish", "old": "gcm", "new": "cbc"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "set_param", "event": "finish", "param": "padding", "value": "ansix923"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "start", "file": "data/sample.txt", "mode": "cbc", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "finish", "file": "data/sample.txt", "out": "outputs/sample.cbc.enc", "mode": "cbc", "size": 5520, "seconds": 0.0002, "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "start", "file": "outputs/sample.cbc.enc", "mode": "cbc", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "finish", "file": "outputs/sample.cbc.enc", "out": "outputs/sample.cbc.dec", "mode": "cbc", "size": 5520, "seconds": 0.0001, "tag_valid": true}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "mode_change", "event": "finish", "old": "cbc", "new": "ctr"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "start", "file": "data/sample.txt", "mode": "ctr", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "finish", "file": "data/sample.txt", "out": "outputs/sample.ctr.enc", "mode": "ctr", "size": 5520, "seconds": 0.0006, "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "start", "file": "outputs/sample.ctr.enc", "mode": "ctr", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "finish", "file": "outputs/sample.ctr.enc", "out": "outputs/sample.ctr.dec", "mode": "ctr", "size": 5520, "seconds": 0.0001, "tag_valid": true}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "mode_change", "event": "finish", "old": "ctr", "new": "gcm"}
+{"ts": "2026-11-23T22:29:18Z", "level": "ERROR", "op": "set_param", "event": "error", "error": "ParamError", "param": "keybits"}
+{"ts": "2026-11-23T22:29:18Z", "level": "ERROR", "op": "set_param", "event": "error", "error": "ParamError", "param": "ivlen"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "tamper_sim", "event": "finish", "file": "outputs/sample.gcm.enc", "out": "outputs/sample.gcm.tampered", "position": 5697}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "start", "file": "outputs/sample.gcm.tampered", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "decrypt", "event": "error", "error": "IntegrityError", "file": "outputs/sample.gcm.tampered", "tag_valid": false, "mode": "gcm"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "tamper_sim", "event": "finish", "file": "outputs/sample.cbc.enc", "out": "outputs/sample.cbc.tampered", "position": 175}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "start", "file": "outputs/sample.cbc.tampered", "mode": "cbc", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "decrypt", "event": "error", "error": "IntegrityError", "file": "outputs/sample.cbc.tampered", "tag_valid": false, "mode": "cbc"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "key_use", "event": "error", "error": "BadPasswordError", "key_id": "demo"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "key_use", "event": "error", "error": "BadPasswordError", "key_id": "demo"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "key_use", "event": "error", "error": "BadPasswordError", "key_id": "demo"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "key_revoke", "event": "finish", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "key_use", "event": "finish", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "encrypt", "event": "start", "file": "data/sample.txt", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "WARNING", "op": "encrypt", "event": "error", "error": "KeyPolicyError", "file": "data/sample.txt", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "start", "file": "outputs/sample.gcm.enc", "mode": "gcm", "key_id": "k-3d979c95"}
+{"ts": "2026-11-23T22:29:18Z", "level": "INFO", "op": "decrypt", "event": "finish", "file": "outputs/sample.gcm.enc", "out": "outputs/sample.gcm.dec2", "mode": "gcm", "size": 5520, "seconds": 0.0008, "tag_valid": true}
